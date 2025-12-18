@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>EcoAI - Klasifikasi Lingkungan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="login-page" class="container">
+        <h1>EcoAI Login</h1>
+        <input type="text" id="username" placeholder="Username">
+        <button onclick="auth('login')">Masuk</button>
+    </div>
+
+    <div id="main-page" class="container" style="display:none;">
+        <nav>
+            <span id="user-display"></span>
+            <button onclick="auth('logout')">Logout</button>
+        </nav>
+
+        <header>
+            <h2>Klasifikasi Sampah AI</h2>
+            <p>Edukasi Sosial: Mari jaga bumi dengan memilah sampah tepat pada tempatnya.</p>
+        </header>
+
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*">
+            <div id="image-preview"></div>
+            <button type="button" onclick="predict()">Klasifikasi Sekarang</button>
+        </div>
+
+        <div id="result-container">
+            <h3>Hasil Klasifikasi: <span id="label-result">-</span></h3>
+            <p id="edu-tips"></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
